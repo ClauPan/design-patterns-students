@@ -29,7 +29,9 @@ public class EventCreators {
         // Organizers select a type, not a Java class. Keep the shared workflow in EventCreator.
         // Criteria: register each creator once; the saved edition shows the correct track for its type.
         // Reflection: why is this registry not itself the Factory Method?
-        if (creator == null) throw CampusException.incomplete("A1-FM-01");
+        //if (creator == null) throw CampusException.incomplete("A1-FM-01");
+
+        if (creator == null) throw CampusException.invalid("type", "No program creator is registered for event type " + type);
         return creator;
     }
 }
