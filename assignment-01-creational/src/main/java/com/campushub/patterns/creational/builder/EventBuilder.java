@@ -6,7 +6,9 @@ import com.campushub.domain.EventType;
 import com.campushub.exception.CampusException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public final class EventBuilder {
     private static final int MIN_CAPACITY = 1;
@@ -106,7 +108,7 @@ public final class EventBuilder {
         return List.copyOf(unique);
     }
     private static String text(String field, String value, int max) {
-        String clean = ""
+        String clean = "";
         if (value != null){
             clean = value.strip();
         }
