@@ -24,6 +24,9 @@ public class EmailAdapter implements NotificationPort {
         // TODO [A2-AD-01] Translate CampusHub's notice into the email provider's API.
         // Preserve the subject, body and inbox and return the provider reference through the port.
         // The vendor types must not escape this adapter. What would change if we replaced the provider?
-        throw CampusException.incomplete("A2-AD-01");
+        //throw CampusException.incomplete("A2-AD-01");
+
+        var draft = new SimulatedEmailProvider.EmailDraft(notice.email(), notice.subject(), notice.body());
+        return new DeliveryReceipt(channel(), provider.submit(draft).messageId());
     }
 }
