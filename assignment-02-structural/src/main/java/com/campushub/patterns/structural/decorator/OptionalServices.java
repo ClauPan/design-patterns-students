@@ -20,6 +20,17 @@ public class OptionalServices {
         // and description lines; it doesn't need to know about other add-ons or combinations.
         // Criteria: empty selection keeps the base; any combination adds each service exactly once.
         // Reflection: what cost would a subclass per combination introduce?
-        throw CampusException.incomplete("A2-DE-01");
+        //throw CampusException.incomplete("A2-DE-01");
+
+        BookingPrice price = new BaseBookingPrice(base);
+        if (selected == null) return price;
+        if (selected.contains(AddOn.CERTIFICATE)){
+            price = new CertificateDecorator(price);
+        }else if (selected.contains(AddOn.CATERING)) {
+            price = new CateringDecorator(price);
+        }else if (selected.contains(AddOn.MATERIALS)) {
+            price = new MaterialsDecorator(price);
+        }
+        return price;
     }
 }
