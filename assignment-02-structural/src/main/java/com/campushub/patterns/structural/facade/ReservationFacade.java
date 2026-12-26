@@ -1,5 +1,8 @@
 package com.campushub.patterns.structural.facade;
 
+import com.campushub.domain.AddOn;
+import com.campushub.domain.Booking;
+import com.campushub.domain.Channel;
 import com.campushub.dto.BookingContracts.BookingRequest;
 import com.campushub.dto.BookingContracts.BookingView;
 import com.campushub.dto.BookingContracts.PriceBreakdown;
@@ -13,6 +16,7 @@ import com.campushub.service.NotificationService;
 import com.campushub.service.ReservationContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.time.Clock;
 import java.util.Set;
 
@@ -56,14 +60,22 @@ public class ReservationFacade {
         // Use the existing services rather than reimplementing them here. Keep the event lock
         // across the check and write. Rejected requests must not leave a booking or a delivery.
         // Criteria: one reservation, a stored total and one channel receipt. Explain why the order matters.
-        throw CampusException.incomplete("A2-FA-01");
+        //throw CampusException.incomplete("A2-FA-01");
+
+        var context = load(request, true);
+        validation.validate(context);
+        var price = pricing.quote(context.event(), context.participant(), context.addons());
+        var delivery = notifications.send(context.event(), context.participant(), request.channel(), "Resrvation Confirmed", "Your seat for "+ context.event().getTitle() + " is confirmed. Total: " + price.total());
+        var booking = new Booking(context.event(), context.participant(), context.addons(), price.total(), request.channel(), clock.instant(), delivery.getReference());
+        return BookingView.of(ledger.record(booking));
     }
 
     @Transactional(readOnly = true)
     public PriceBreakdown preview() {
         // TODO [A2-FA-01] Wire a read-only trace to your facade. Preview a certificate at event 2 for participant 3.
         // This is a quote, not a live reservation; it must not write or send a confirmation.
-        throw CampusException.incomplete("A2-FA-01");
+        //throw CampusException.incomplete("A2-FA-01");
+        return quote(new BookingRequest(2L, 3L, Set.of(AddOn.CERTIFICATE), Channel.EMAIL));
     }
 
     private ReservationContext load(BookingRequest request, boolean lock) {
