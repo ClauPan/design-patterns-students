@@ -4,9 +4,11 @@ import com.campushub.domain.Channel;
 import com.campushub.domain.Event;
 import com.campushub.domain.Participant;
 import com.campushub.domain.Subscription;
-import com.campushub.exception.CampusException;
 import com.campushub.repository.SubscriptionRepository;
 import com.campushub.service.NotificationService;
+
+import java.util.Optional;
+
 import org.springframework.stereotype.Component;
 
 @Component
@@ -31,13 +33,22 @@ public class SubscriptionSubject implements EventSubject {
         // Earlier design notes used "subscription delivery snapshot".
         // TODO [A3-OB-01] Register an observer for this event, participant, and channel once.
         // Registrations must survive the current HTTP request. Repeating the registration is harmless.
-        throw CampusException.incomplete("A3-OB-01");
+        //throw CampusException.incomplete("A3-OB-01");
+       Optional<Subscription> existing = subscriptions.findByEventIdAndParticipantIdAndChannel(event.getId(), participant.getId(), channel);
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+        return subscriptions.save(new Subscription(event, participant, channel));
     }
 
     @Override
     public void unsubscribe(Event event, Participant participant, Channel channel) {
         // TODO [A3-OB-01] Remove that registration. Other channels and events remain subscribed.
-        throw CampusException.incomplete("A3-OB-01");
+        //throw CampusException.incomplete("A3-OB-01");
+        Optional<Subscription> existing = subscriptions.findByEventIdAndParticipantIdAndChannel(event.getId(), participant.getId(), channel);
+        if (existing.isPresent()) {
+            subscriptions.delete(existing.get());
+        }
     }
 
     @Override
@@ -45,12 +56,20 @@ public class SubscriptionSubject implements EventSubject {
         // TODO [A3-OB-01] Fan out the change through explicit EventObserver callbacks.
         // Use the A2 notification service to reach the adapters. Criteria: send once per registered
         // channel, never for a different event or a removed subscriber. Who owns the subscriber list?
-        throw CampusException.incomplete("A3-OB-01");
+        //throw CampusException.incomplete("A3-OB-01");
+        int sent = 0;
+        for (Subscription subscription : subscriptions.findByEventIdOrderByIdAsc(change.eventId())) {
+            EventObserver observer = new SubscriberObserver(delivery, subscription);
+            observer.onChange(change);
+            sent++;
+        }
+        return sent;
     }
 
     @Override
     public int observerCount(long eventId) {
         // TODO [A3-OB-01] Inspect live registrations for the Explorer without delivery.
-        throw CampusException.incomplete("A3-OB-01");
+        //throw CampusException.incomplete("A3-OB-01");
+        return subscriptions.findByEventIdOrderByIdAsc(eventId).size();
     }
 }
