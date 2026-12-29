@@ -6,6 +6,7 @@ import com.campushub.exception.CampusException;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.Clock;
+import java.time.ZoneOffset;
 import java.util.List;
 
 @Component
@@ -31,7 +32,19 @@ public class PricingStrategySelector {
         // Determine the early window using UTC dates and resolve overlap with the documented precedence.
         // Criteria: no stacking, one rounded BigDecimal base, add-ons left to A2 decorators.
         // Reflection: how could a new policy be added without editing the facade?
-        throw CampusException.incomplete("A3-ST-01");
+        //throw CampusException.incomplete("A3-ST-01");
+
+        var context = new PricingStrategy.Context(participant.getCategory(),clock.instant().atZone(ZoneOffset.UTC).toLocalDate(), event.getStartsAt().toLocalDate());
+        
+        PricingStrategy chosen = null;
+        for (PricingStrategy strategy : strategies){
+            if ((chosen == null || strategy.priority() < chosen.priority()) && strategy.appliesTo(context)){
+                chosen = strategy;
+            }
+        }
+        if (chosen == null) throw new IllegalStateException("No pricing strategy applies");
+    
+        return new BaseQuote(chosen.code(), chosen.price(event.getBasePrice()));
     }
 
     public record BaseQuote(String policy, BigDecimal amount) {}
