@@ -6,6 +6,7 @@ import com.campushub.domain.EventType;
 import com.campushub.exception.CampusException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -41,7 +42,12 @@ public final class EventBuilder {
     public EventBuilder description(String value) { description = value; return this; }
     public EventBuilder tags(List<String> value) {
         // Snapshot the incoming collection as part of A1-BU-01.
-        tags = value;
+        if(value == null){
+            tags = null;
+        }else{
+            tags = new ArrayList<>(value);
+        }
+        
         return this;
     }
 
