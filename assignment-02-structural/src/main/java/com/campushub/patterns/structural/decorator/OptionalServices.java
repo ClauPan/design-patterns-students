@@ -26,9 +26,11 @@ public class OptionalServices {
         if (selected == null) return price;
         if (selected.contains(AddOn.CERTIFICATE)){
             price = new CertificateDecorator(price);
-        }else if (selected.contains(AddOn.CATERING)) {
+        }
+        if (selected.contains(AddOn.CATERING)) {
             price = new CateringDecorator(price);
-        }else if (selected.contains(AddOn.MATERIALS)) {
+        }
+        if (selected.contains(AddOn.MATERIALS)) {
             price = new MaterialsDecorator(price);
         }
         return price;

@@ -31,7 +31,7 @@ public class AgendaAssembler {
             if (entry.getMinutes() != null && entry.getMinutes() < 0) {
                 throw CampusException.invalid("minutes", "Minutes must not be negative.");
             }
-            if (byParent.containsKey(entry.getParentId())){
+            if (!byParent.containsKey(entry.getParentId())){
                 byParent.put(entry.getParentId(), new ArrayList<>());
             }
             byParent.get(entry.getParentId()).add(entry);
