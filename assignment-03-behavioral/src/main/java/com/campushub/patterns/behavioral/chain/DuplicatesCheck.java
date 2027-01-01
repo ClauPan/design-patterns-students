@@ -9,10 +9,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Order(3)
-class DuplicatesCheck implements ReservationCheck {
+public class DuplicatesCheck implements ReservationCheck {
     private final BookingRepository bookings;
 
-    DuplicatesCheck(BookingRepository bookings) { this.bookings = bookings; }
+    public DuplicatesCheck(BookingRepository bookings) { this.bookings = bookings; }
 
     @Override
     public void check(ReservationContext context) {

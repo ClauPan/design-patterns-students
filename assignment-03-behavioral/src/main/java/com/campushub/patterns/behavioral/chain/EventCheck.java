@@ -11,10 +11,10 @@ import java.time.LocalDateTime;
 
 @Component
 @Order(1)
-class EventCheck implements ReservationCheck {
+public class EventCheck implements ReservationCheck {
     private final Clock clock;
 
-    EventCheck(Clock clock) { this.clock = clock; }
+    public EventCheck(Clock clock) { this.clock = clock; }
 
     @Override
     public void check(ReservationContext context) {

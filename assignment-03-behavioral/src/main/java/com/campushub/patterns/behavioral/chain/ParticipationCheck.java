@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Order(2)
-class ParticipationCheck implements ReservationCheck {
+public class ParticipationCheck implements ReservationCheck {
     @Override
     public void check(ReservationContext context) {
         if (!context.participant().isEligible()) {

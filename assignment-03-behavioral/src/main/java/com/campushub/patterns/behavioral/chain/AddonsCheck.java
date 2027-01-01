@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Order(5)
-class AddonsCheck implements ReservationCheck {
+public class AddonsCheck implements ReservationCheck {
     @Override
     public void check(ReservationContext context) {
         if (context.event().getFormat() == EventFormat.ONLINE && context.addons().contains(AddOn.CATERING)) {

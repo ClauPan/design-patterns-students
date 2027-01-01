@@ -7,7 +7,7 @@ import java.time.temporal.ChronoUnit;
 import org.springframework.stereotype.Component;
 
 @Component
-final class EarlyBirdStrategy implements PricingStrategy{
+public final class EarlyBirdStrategy implements PricingStrategy{
     private static final BigDecimal discount = new BigDecimal("0.15");
 
     @Override

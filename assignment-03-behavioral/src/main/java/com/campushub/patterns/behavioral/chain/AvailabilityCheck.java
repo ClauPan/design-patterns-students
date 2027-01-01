@@ -10,10 +10,10 @@ import org.springframework.stereotype.Component;
 /** Rule 4: capacity remains. */
 @Component
 @Order(4)
-class AvailabilityCheck implements ReservationCheck {
+public class AvailabilityCheck implements ReservationCheck {
     private final BookingRepository bookings;
 
-    AvailabilityCheck(BookingRepository bookings) { this.bookings = bookings; }
+    public AvailabilityCheck(BookingRepository bookings) { this.bookings = bookings; }
 
     @Override
     public void check(ReservationContext context) {

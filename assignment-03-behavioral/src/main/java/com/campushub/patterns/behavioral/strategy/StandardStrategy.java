@@ -6,7 +6,7 @@ import java.math.RoundingMode;
 import org.springframework.stereotype.Component;
 
 @Component
-final class StandardStrategy implements PricingStrategy{
+public final class StandardStrategy implements PricingStrategy{
     private static final BigDecimal discount = BigDecimal.ZERO;
 
     @Override 

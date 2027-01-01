@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import com.campushub.domain.ParticipantCategory;
 
 @Component
-final class StudentStrategy implements PricingStrategy{
+public final class StudentStrategy implements PricingStrategy{
     private static final BigDecimal discount = new BigDecimal("0.20");
 
     @Override 
